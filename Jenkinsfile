@@ -1,6 +1,3 @@
-// Jenkinsfile: tests -> security scans -> build -> push -> update GitOps
-// Passwords are not here. They are in Jenkins Credentials.
-
 pipeline {
     agent any
 
