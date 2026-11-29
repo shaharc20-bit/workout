@@ -1,17 +1,5 @@
-# =============================================================================
-# קובץ:  code/app/tests/test_app.py
-# מה:    בדיקות יחידה (unit tests) לאפליקציה, עם pytest.
-# למה:   Jenkins מריץ אותן בכל build. אם בדיקה נכשלת, ה-pipeline נעצר
-#        וה-image לא נבנה ולא נפרס. ככה באג לא מגיע לשרת.
-# איך:   הבדיקות לא צריכות DB אמיתי – הן בודקות רק נתיבים שלא נוגעים ב-DB.
-#        מריצים מקומית מתוך התיקייה code/app:   python -m pytest -q
-# למלא:  כלום.
-# =============================================================================
-
 import pytest
-
 from app import app
-
 
 @pytest.fixture
 def client():
@@ -37,7 +25,7 @@ def test_create_item_with_long_name_returns_400(client):
 
 
 def test_metrics_endpoint_exposes_request_counter(client):
-    client.get("/health")  # בקשה אחת כדי שהמונה יעלה
+    client.get("/health")
     response = client.get("/metrics")
     assert response.status_code == 200
     assert b"app_requests_total" in response.data
