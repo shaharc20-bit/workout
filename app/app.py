@@ -5,12 +5,12 @@ from flask import Flask, Response, g, jsonify, request
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 
 
-DB_HOST = os.environ.get("DB_HOST", "localhost") 
-DB_PORT = os.environ.get("DB_PORT", "5432")  
-DB_NAME = os.environ.get("DB_NAME", "app")  
+DB_HOST = os.environ.get("DB_HOST", "localhost")
+DB_PORT = os.environ.get("DB_PORT", "5432")
+DB_NAME = os.environ.get("DB_NAME", "app")
 
-DB_USER = os.environ.get("DB_USER", "") 
-DB_PASSWORD = os.environ.get("DB_PASSWORD", "")  
+DB_USER = os.environ.get("DB_USER", "")
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
 
 app = Flask(__name__)
 
@@ -68,6 +68,7 @@ def ensure_table(conn):
         )
         _table_ready = True
 
+
 @app.get("/health")
 def health():
     return jsonify(status="ok")
@@ -115,6 +116,7 @@ def create_item():
 @app.get("/metrics")
 def metrics():
     return Response(generate_latest(), mimetype=CONTENT_TYPE_LATEST)
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("APP_PORT", "5000")))
