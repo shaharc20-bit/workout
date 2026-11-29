@@ -1,3 +1,6 @@
+// Jenkinsfile: tests -> security scans -> build -> push -> update GitOps
+// Passwords are not here. They are in Jenkins Credentials.
+
 pipeline {
     agent any
 
@@ -7,22 +10,23 @@ pipeline {
         timeout(time: 30, unit: 'MINUTES')
     }
 
-     triggers {
+    triggers {
         pollSCM('H/5 * * * *')
     }
 
     environment {
-        DOCKERHUB_USER   = 'shaharc20'                                    
-        IMAGE_NAME       = 'workout-api'                                  
-        IMAGE_TAG        = "${env.BUILD_NUMBER}"                          
+        DOCKERHUB_USER   = 'shaharc20'
+        IMAGE_NAME       = 'workout-api'
+        IMAGE_TAG        = "${env.BUILD_NUMBER}"
         IMAGE            = "${DOCKERHUB_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
-        GITOPS_REPO      = 'github.com/shaharc20-bit/workout-gitops.git' 
-        GIT_USER_NAME    = 'shaharc20'                                      
-        GIT_USER_EMAIL   = 'shaharc20@gmail.com'                                  
-        TRIVY_VERSION    = '0.76.2'                                       
-        HADOLINT_VERSION = 'v2.15.1' 
-    environment {
-      stages {
+        GITOPS_REPO      = 'github.com/shaharc20-bit/workout-gitops.git'
+        GIT_USER_NAME    = 'shaharc20'
+        GIT_USER_EMAIL   = 'shaharc20@gmail.com'
+        TRIVY_VERSION    = '0.76.2'
+        HADOLINT_VERSION = 'v2.15.1'
+    }
+
+    stages {
         stage('Checkout') {
             steps {
                 checkout scm
