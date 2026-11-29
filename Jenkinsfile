@@ -21,7 +21,7 @@ pipeline {
         IMAGE            = "${DOCKERHUB_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
         GITOPS_REPO      = 'github.com/shaharc20-bit/workout-gitops.git'
         GIT_USER_NAME    = 'shaharc20'
-        GIT_USER_EMAIL   = 'shaharc20@gmail.com'
+    }
         TRIVY_VERSION    = '0.76.2'
         HADOLINT_VERSION = 'v2.15.1'
     }
