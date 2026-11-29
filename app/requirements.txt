@@ -1,0 +1,11 @@
+# =============================================================================
+# קובץ:  code/app/requirements.txt
+# מה:    הספריות של Python שהאפליקציה צריכה כדי לרוץ.
+# למה:   ה-Dockerfile מריץ  pip install -r requirements.txt  ומתקין בדיוק אותן.
+#        נעילת גרסה מדויקת (==) מבטיחה שכל build יקבל את אותה גרסה.
+# =============================================================================
+
+flask==3.1.3                    # Flask: ה-framework של ה-API
+gunicorn==27.0.1                # gunicorn: מריץ את Flask בפרודקשן
+psycopg[binary]==3.3.9          # psycopg: חיבור ל-PostgreSQL
+prometheus-client==0.26.0       # חושף את /metrics ל-Prometheus

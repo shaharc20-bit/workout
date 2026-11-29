@@ -1,0 +1,50 @@
+# =============================================================================
+# קובץ:  code/docker-compose.yml
+# מה:    הרצה של האפליקציה + PostgreSQL על המחשב שלך, בפקודה אחת.
+# למה:   בודקים שהכול עובד מקומית *לפני* שדוחפים ל-Git ול-Kubernetes.
+#        הרבה יותר מהיר לגלות באג כאן מאשר אחרי pipeline שלם.
+# איך:   cp .env.example .env   ->  ממלאים את .env  ->  docker compose up --build
+#        בדיקה:  curl http://localhost:<LOCAL_PORT>/health
+#        עצירה:  docker compose down      (עם -v מוחק גם את ה-DB)
+# למלא:  כלום! כל ${...} מגיע מהקובץ .env
+# =============================================================================
+
+services:
+  # ------------------------- מסד הנתונים -------------------------
+  db:
+    image: postgres:${POSTGRES_VERSION}
+    environment:
+      POSTGRES_DB: ${DB_NAME}             # הגדרה – שם ה-DB שייווצר
+      POSTGRES_USER: ${DB_USER}           # שם משתמש
+      POSTGRES_PASSWORD: ${DB_PASSWORD}   # סיסמה
+      PGDATA: /var/lib/postgresql/pgdata  # איפה נשמרים הנתונים בתוך הקונטיינר
+    volumes:
+      - db-data:/var/lib/postgresql       # הנתונים נשמרים גם אחרי down
+    healthcheck:                          # compose בודק מתי ה-DB מוכן
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ------------------------- האפליקציה -------------------------
+  api:
+    build:
+      context: .
+      target: final                       # בונה את השלב final מה-Dockerfile
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION}
+    environment:
+      APP_PORT: ${APP_PORT}               # פורט
+      DB_HOST: db                         # שם השירות למעלה = שם השרת ברשת של compose
+      DB_PORT: "5432"                     # פורט – הפורט הפנימי של postgres (קבוע ב-image)
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${LOCAL_PORT}:${APP_PORT}"       # פורט במחשב שלך : פורט בקונטיינר
+    depends_on:
+      db:
+        condition: service_healthy        # מחכה שה-DB יהיה מוכן
+
+volumes:
+  db-data:
