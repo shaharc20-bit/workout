@@ -16,7 +16,7 @@ RUN flake8 . && python -m pytest -q
 FROM base AS final
 COPY app/app.py .
 RUN useradd --create-home --uid 10001 appuser
-USER appuser
+USER 10001
 
 ENV APP_PORT=5000
 EXPOSE ${APP_PORT}
